@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2jafmsarpfrg"
-path="res://.godot/imported/dakki_walk_3.png-330dfed8bfbfb99bf44240a234aabcc1.ctex"
+uid="uid://cxg427fufmlpp"
+path="res://.godot/imported/gee_walking_right_1.png-803075ad43c2cf10cbd62f98b27c3b4d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://universes/collapsing_timelines/assets/sprites/dakki/dakki_walk_3.png"
-dest_files=["res://.godot/imported/dakki_walk_3.png-330dfed8bfbfb99bf44240a234aabcc1.ctex"]
+source_file="res://universes/collapsing_timelines/assets/sprites/gee/walking_right/gee_walking_right_1.png"
+dest_files=["res://.godot/imported/gee_walking_right_1.png-803075ad43c2cf10cbd62f98b27c3b4d.ctex"]
 
 [params]
 

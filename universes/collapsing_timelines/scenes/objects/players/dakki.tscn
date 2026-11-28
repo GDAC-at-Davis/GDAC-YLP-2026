@@ -2,10 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://dr1tgatvfyklb" path="res://universes/collapsing_timelines/scenes/objects/player.tscn" id="1_0rh21"]
 [ext_resource type="Texture2D" uid="uid://cu24d8j3qr2y0" path="res://universes/collapsing_timelines/assets/sprites/dakki/dakki_idle.png" id="2_lv2yw"]
-[ext_resource type="Texture2D" uid="uid://2rqksstvepx6" path="res://universes/collapsing_timelines/assets/sprites/dakki/dakki_walk_1.png" id="3_m32fx"]
-[ext_resource type="Texture2D" uid="uid://c08ylwq8070jl" path="res://universes/collapsing_timelines/assets/sprites/dakki/dakki_walk_2.png" id="4_6gcsu"]
-[ext_resource type="Texture2D" uid="uid://d2jafmsarpfrg" path="res://universes/collapsing_timelines/assets/sprites/dakki/dakki_walk_3.png" id="5_8eoyn"]
-[ext_resource type="Texture2D" uid="uid://c8au4v4he8wvk" path="res://universes/collapsing_timelines/assets/sprites/dakki/dakki_walk_4.png" id="6_gwpo3"]
+[ext_resource type="Texture2D" uid="uid://colwoj376buvo" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_left/dakki_walk_left_1.png" id="3_iaprs"]
+[ext_resource type="Texture2D" uid="uid://c0if842nni5ua" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_left/dakki_walk_left_2.png" id="4_qo3dx"]
+[ext_resource type="Texture2D" uid="uid://0px2xynydwko" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_left/dakki_walk_left_3.png" id="5_r4rbm"]
+[ext_resource type="Texture2D" uid="uid://dgp4ymbk5ci5w" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_left/dakki_walk_left_4.png" id="6_72nxl"]
+[ext_resource type="Texture2D" uid="uid://bfvdmcj3iopws" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_right/dakki_walk_right_1.png" id="7_pj36q"]
+[ext_resource type="Texture2D" uid="uid://d288gctsra2w2" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_right/dakki_walk_right_2.png" id="8_skhh6"]
+[ext_resource type="Texture2D" uid="uid://ccj5emx7myqhn" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_right/dakki_walk_right_3.png" id="9_jjq0s"]
+[ext_resource type="Texture2D" uid="uid://btorq5qpeold2" path="res://universes/collapsing_timelines/assets/sprites/dakki/walk_right/dakki_walk_right_4.png" id="10_qfblh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pfglu"]
 animations = [{
@@ -19,19 +23,36 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_m32fx")
+"texture": ExtResource("3_iaprs")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_6gcsu")
+"texture": ExtResource("4_qo3dx")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_8eoyn")
+"texture": ExtResource("5_r4rbm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_gwpo3")
+"texture": ExtResource("6_72nxl")
 }],
 "loop": 1,
-"name": &"walking",
+"name": &"walking_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_pj36q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_skhh6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jjq0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qfblh")
+}],
+"loop": 1,
+"name": &"walking_right",
 "speed": 5.0
 }]
 
@@ -40,4 +61,10 @@ animations = [{
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=836036720]
 scale = Vector2(0.019, 0.019)
 sprite_frames = SubResource("SpriteFrames_pfglu")
-animation = &"idle_front"
+animation = &"walking_left"
+
+[node name="InteractPrompt" parent="." index="3" unique_id=1961441975]
+offset_left = -88.0
+offset_top = 1.0
+offset_right = -27.0
+offset_bottom = 24.0

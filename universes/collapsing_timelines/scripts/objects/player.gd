@@ -1,6 +1,6 @@
 extends PossessableCharacter
 
-var speed = 300.0
+var speed = 200.0
 var jump_speed = -400.0
 
 func _ready() -> void:
@@ -26,9 +26,8 @@ func handle_movement(horizontal_input: float, force: bool = false) -> void:
 	# Get the input direction.
 	velocity.x = horizontal_input * speed
 	
-	var anim_clip: StringName = "walking" if abs(velocity.x) > 0 else "idle_front"
-	$AnimatedSprite2D.play(anim_clip)
+	var anim_clip: StringName = "idle_front"
+	if abs(velocity.x) > 0:
+		anim_clip = "walking_left" if velocity.x < 0 else "walking_right"
 	
-	if horizontal_input != 0:
-		var facing_right = horizontal_input > 0
-		$AnimatedSprite2D.flip_h = facing_right
+	$AnimatedSprite2D.play(anim_clip)

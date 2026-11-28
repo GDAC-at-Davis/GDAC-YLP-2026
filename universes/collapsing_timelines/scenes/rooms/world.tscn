@@ -70,7 +70,7 @@ camera = NodePath("../../Camera2D")
 timeline = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PresentTimeline/PlayerFollowArea" unique_id=1856459128]
-position = Vector2(0.9987793, -3.5)
+position = Vector2(-33.96222, -1)
 shape = SubResource("RectangleShape2D_8ictb")
 
 [node name="StaticCameraArea" type="Area2D" parent="PresentTimeline" unique_id=652545478 node_paths=PackedStringArray("focus_point", "camera")]
