@@ -8,8 +8,8 @@ class_name DFMSInteractionCursor
 
 # Reserves the following input map scheme:
 # Left, Right, Up, Down - Cursor Movement
-# ? - Select Hovered Object
-# ? - Exit Selection Mode
+# A - Select Hovered Object
+# Custom 2 - Exit Selection Mode
 
 
 signal cursor_selected_interactable(DFMSInteractableObject)
@@ -19,11 +19,12 @@ signal cursor_exit_selection
 
 @export_group("Dependencies")
 @export var interaction_zone: DFMSInteractableZone
+@export var camera: Camera2D
 @export_group("Controls")
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var select_hovered_interactable: StringName
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var exit_selection_mode: StringName
 @export_group("")
-@export var is_active: bool
+@export var is_active: bool = false
 @export var cursor_move_speed: float = 200.0
 
 var _move_direction: Vector2 = Vector2.ZERO
@@ -32,10 +33,16 @@ var _currently_hovered_zone: DFMSInteractableZone
 
 
 func _ready():
-	visible = false
-	_hovered_zones_queue.clear()
-	_currently_hovered_zone = null
-	set_physics_process(false)
+	if is_active:
+		visible = true
+		set_physics_process(true)
+		dfmsGameManager.request_change_active_camera.emit(camera)
+	else:
+		visible = false
+		_hovered_zones_queue.clear()
+		_currently_hovered_zone = null
+		set_physics_process(false)
+		dfmsGameManager.request_disengage_camera.emit(camera)
 	interaction_zone.area_entered.connect(_on_area_entered)
 	interaction_zone.area_exited.connect(_on_area_exited)
 	dfmsGameManager.enter_selection_mode.connect(_on_cursor_enter_selection)
@@ -61,15 +68,19 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Enables the cursor for movement.
 func activate():
 	visible = true
+	is_active = true
+	dfmsGameManager.request_change_active_camera.emit(camera)
 	set_physics_process(true)
 
 
 ## Disables and hides the cursor, emits a signal to exit selection mode.
 func deactivate():
 	visible = false
+	is_active = false
 	_hovered_zones_queue.clear()
 	_currently_hovered_zone = null
 	set_physics_process(false)
+	dfmsGameManager.request_disengage_camera.emit(camera)
 	dfmsGameManager.request_game_state_exit.emit(dfmsGameManager.GameState.SELECTION)
 
 
