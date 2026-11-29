@@ -1,7 +1,7 @@
-[gd_scene format=4 uid="uid://dinecciykka02"]
+[gd_scene format=4 uid="uid://co4l4el8susau"]
 
-[ext_resource type="Texture2D" uid="uid://bicniubrvei77" path="res://universes/test_universe/assets/tile art/concreteAutoTile1.png" id="1_kdm7s"]
-[ext_resource type="Script" uid="uid://b2fvmb1cqvgwm" path="res://universes/test_universe/scripts/rooms/transition_area.gd" id="2_f5l5d"]
+[ext_resource type="Texture2D" uid="uid://c3eme7cw5dga5" path="res://universes/starter_world/assets/tile art/concreteAutoTile1.png" id="1_n0pla"]
+[ext_resource type="Script" uid="uid://do7a24q5y0o55" path="res://universes/starter_world/scripts/rooms/transition_area.gd" id="2_i8ypp"]
 
 [sub_resource type="Gradient" id="Gradient_mg1bf"]
 colors = PackedColorArray(0.4045111, 0.40451115, 0.4045111, 1, 0.5931336, 0.59313357, 0.59313357, 1)
@@ -10,7 +10,7 @@ colors = PackedColorArray(0.4045111, 0.40451115, 0.4045111, 1, 0.5931336, 0.5931
 gradient = SubResource("Gradient_mg1bf")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_okndk"]
-texture = ExtResource("1_kdm7s")
+texture = ExtResource("1_n0pla")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -139,7 +139,7 @@ offset_bottom = 313.0
 texture = SubResource("GradientTexture2D_f5l5d")
 
 [node name="TransitionArea" type="Area2D" parent="." unique_id=1919625651]
-script = ExtResource("2_f5l5d")
+script = ExtResource("2_i8ypp")
 scene_to_load = &"uid://b4u2t7evb26vj"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=863937605]

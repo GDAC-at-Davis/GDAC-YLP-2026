@@ -1,7 +1,7 @@
 extends Camera2D
 
-var follow_speed: float = 4.0
-var zoom_speed: float = 12.0
+@export var follow_speed: float = 4.0
+@export var zoom_speed: float = 12.0
 
 # This should be the World node
 var world: Node

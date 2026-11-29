@@ -15,7 +15,7 @@
 load_path = "res://.godot/imported/dakki_stand.png-33eb666f1cb9b93146755c5440c97cdb.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qnbew"]
-size = Vector2(17, 57.5)
+size = Vector2(15, 55)
 
 [node name="Player" type="CharacterBody2D" unique_id=993322269]
 script = ExtResource("1_pbfdx")
@@ -27,7 +27,7 @@ scale = Vector2(0.10833331, 0.10833331)
 texture = SubResource("CompressedTexture2D_k5quj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1556139949]
-position = Vector2(1, 5)
+position = Vector2(0.5, 5.5)
 shape = SubResource("RectangleShape2D_qnbew")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1913769410 node_paths=PackedStringArray("initial_state")]
