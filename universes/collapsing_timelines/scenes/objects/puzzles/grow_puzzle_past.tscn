@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bg6qe5jsol6r0"]
 
 [ext_resource type="Script" uid="uid://dp4sddl7hb24n" path="res://universes/collapsing_timelines/scripts/puzzles/puzzle_base.gd" id="1_ffpgs"]
-[ext_resource type="Texture2D" uid="uid://qak17tsye58m" path="res://universes/collapsing_timelines/assets/sprites/shrub.png" id="2_du3eh"]
 [ext_resource type="Script" uid="uid://kmkkyptw1tcj" path="res://universes/collapsing_timelines/scripts/interaction/interactable_button.gd" id="2_ehsgs"]
+[ext_resource type="Texture2D" uid="uid://dwfmolkqjev6l" path="res://universes/collapsing_timelines/assets/sprites/bush_normal.png" id="3_ehsgs"]
+[ext_resource type="Script" uid="uid://gn3ui12h6qj0" path="res://universes/collapsing_timelines/scripts/puzzles/puzzle_sprite_swap.gd" id="4_s7nbe"]
+[ext_resource type="Texture2D" uid="uid://i7hvmarybtu2" path="res://universes/collapsing_timelines/assets/sprites/bush_watered.png" id="5_b2fu3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8cx1s"]
 size = Vector2(194, 144)
@@ -19,6 +21,10 @@ metadata/_custom_type_script = "uid://kmkkyptw1tcj"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1041376879]
 shape = SubResource("RectangleShape2D_8cx1s")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1710101430]
-scale = Vector2(0.048185237, 0.04818523)
-texture = ExtResource("2_du3eh")
+[node name="Shrub" type="Sprite2D" parent="." unique_id=1710101430 node_paths=PackedStringArray("swap_trigger")]
+scale = Vector2(0.078, 0.078)
+texture = ExtResource("3_ehsgs")
+script = ExtResource("4_s7nbe")
+swap_trigger = NodePath("../Interactable")
+normal_tex = ExtResource("3_ehsgs")
+swapped_tex = ExtResource("5_b2fu3")

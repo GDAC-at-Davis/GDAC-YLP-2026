@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3f1tuomi281s"
-path="res://.godot/imported/log.png-14b62da436193941bc118c6db9b8bf8a.ctex"
+uid="uid://dwfmolkqjev6l"
+path="res://.godot/imported/bush_normal.png-0fcb54a5cecaa783db706c6a87680fe2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://universes/collapsing_timelines/assets/sprites/log.png"
-dest_files=["res://.godot/imported/log.png-14b62da436193941bc118c6db9b8bf8a.ctex"]
+source_file="res://universes/collapsing_timelines/assets/sprites/bush_normal.png"
+dest_files=["res://.godot/imported/bush_normal.png-0fcb54a5cecaa783db706c6a87680fe2.ctex"]
 
 [params]
 

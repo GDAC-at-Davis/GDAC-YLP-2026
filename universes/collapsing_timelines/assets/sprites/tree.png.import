@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://k4juxsnal5tw"
-path="res://.godot/imported/test_player.png-f236a78365571be4c66127b32e5fdf69.ctex"
+uid="uid://dit48up2ld5v4"
+path="res://.godot/imported/tree.png-b4c9fd11a84427f6c5b33a11877d03b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://universes/collapsing_timelines/assets/sprites/test_player.png"
-dest_files=["res://.godot/imported/test_player.png-f236a78365571be4c66127b32e5fdf69.ctex"]
+source_file="res://universes/collapsing_timelines/assets/sprites/tree.png"
+dest_files=["res://.godot/imported/tree.png-b4c9fd11a84427f6c5b33a11877d03b1.ctex"]
 
 [params]
 
