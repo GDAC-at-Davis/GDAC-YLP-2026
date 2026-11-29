@@ -2,19 +2,25 @@ extends CharacterBody2D
 class_name DFMSGameEntity
 
 
-@export var pauses_in_selection_mode: bool = true
+@export_group("Active States")
+@export var active_in_player_active_mode: bool = true
+@export var active_in_selection_mode: bool = false
+@export var active_in_dialogue_mode: bool = false
 
 
 func _ready():
-	dfmsGameManager.selection_paused.connect(_on_selection_paused)
-	dfmsGameManager.selection_unpaused.connect(_on_selection_unpaused)
+	dfmsGameManager.enter_player_active_mode.connect(_on_enter_player_active_mode)
+	dfmsGameManager.enter_selection_mode.connect(_on_enter_selection_mode)
+	dfmsGameManager.enter_dialogue_mode.connect(_on_enter_dialogue_mode)
 
 
-func _on_selection_paused():
-	if pauses_in_selection_mode:
-		set_physics_process(false)
+func _on_enter_player_active_mode():
+	set_physics_process(active_in_player_active_mode)
 
 
-func _on_selection_unpaused():
-	if pauses_in_selection_mode:
-		set_physics_process(true)
+func _on_enter_selection_mode():
+	set_physics_process(active_in_selection_mode)
+
+
+func _on_enter_dialogue_mode():
+	set_physics_process(active_in_dialogue_mode)
