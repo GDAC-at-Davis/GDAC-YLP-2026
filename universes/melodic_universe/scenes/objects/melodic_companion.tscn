@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dpueove7vy633"]
+
+[ext_resource type="Texture2D" uid="uid://pq3ldccwhslw" path="res://universes/melodic_universe/assets/sprites/dakki/dakki_sprite_idle.PNG" id="1_yrssf"]
+[ext_resource type="Script" uid="uid://dgcwgd2hy7fws" path="res://universes/melodic_universe/scenes/objects/melodic_companion.gd" id="2_uptr2"]
+[ext_resource type="Texture2D" uid="uid://7xsic1sxn7v4" path="res://universes/melodic_universe/assets/sprites/dakki/dakki_sprite_walk1.PNG" id="3_4nt5r"]
+[ext_resource type="Texture2D" uid="uid://5j450262k6n6" path="res://universes/melodic_universe/assets/sprites/dakki/dakki_sprite_walk2.PNG" id="4_mr8g6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fj7rf"]
+size = Vector2(160.00003, 380)
+
+[sub_resource type="Animation" id="Animation_dbqei"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_yrssf")]
+}
+
+[sub_resource type="Animation" id="Animation_mrgwr"]
+resource_name = "walk"
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_yrssf"), ExtResource("3_4nt5r"), ExtResource("1_yrssf"), ExtResource("4_mr8g6")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ew1jg"]
+_data = {
+&"RESET": SubResource("Animation_dbqei"),
+&"walk": SubResource("Animation_mrgwr")
+}
+
+[node name="MelodicCompanion" type="CharacterBody2D" unique_id=1498048572]
+scale = Vector2(0.1, 0.1)
+collision_layer = 4
+script = ExtResource("2_uptr2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1107993179]
+texture = ExtResource("1_yrssf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1591500345]
+position = Vector2(-6.5565096e-06, 0)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_fj7rf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2074047350]
+libraries/ = SubResource("AnimationLibrary_ew1jg")

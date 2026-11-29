@@ -64,6 +64,7 @@ _data = {
 size = Vector2(26, 41.5)
 
 [node name="Melodic_Player" type="CharacterBody2D" unique_id=993322269 groups=["player"]]
+collision_layer = 2
 script = ExtResource("1_1v06l")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=744681545]

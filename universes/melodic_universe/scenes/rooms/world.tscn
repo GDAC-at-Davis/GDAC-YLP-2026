@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cbyn4ag2ntbct" path="res://universes/melodic_universe/scenes/rooms/test_level2.tscn" id="5_1xuny"]
 [ext_resource type="Script" uid="uid://cbs7uj8yji2s5" path="res://universes/melodic_universe/scripts/objects/camera_2d.gd" id="5_mk5v1"]
 [ext_resource type="Script" uid="uid://cl7bcm3xrxusy" path="res://universes/melodic_universe/scripts/rooms/camera_area.gd" id="5_q2bbb"]
+[ext_resource type="PackedScene" uid="uid://dpueove7vy633" path="res://universes/melodic_universe/scenes/objects/melodic_companion.tscn" id="5_y6sdy"]
 [ext_resource type="Script" uid="uid://brbjqdn38j4mb" path="res://universes/melodic_universe/scripts/objects/camera_helper.gd" id="6_y6sdy"]
 [ext_resource type="PackedScene" uid="uid://drqrq6d5a24mk" path="res://universes/melodic_universe/scenes/objects/metronome.tscn" id="8_mk5v1"]
 
@@ -34,6 +35,10 @@ position = Vector2(640, 0)
 [node name="Melodic_Player" parent="." unique_id=993322269 instance=ExtResource("4_1xuny")]
 position = Vector2(113, 268)
 
+[node name="MelodicCompanion" parent="." unique_id=3931550 node_paths=PackedStringArray("target") instance=ExtResource("5_y6sdy")]
+position = Vector2(84, 266)
+target = NodePath("../Melodic_Player")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=416892942]
 position = Vector2(320, 180)
 script = ExtResource("5_mk5v1")
@@ -44,6 +49,7 @@ script = ExtResource("6_y6sdy")
 [node name="Camera Area1" type="Area2D" parent="." unique_id=1658460925]
 position = Vector2(319.00003, 160)
 scale = Vector2(1.0011129, 1)
+collision_mask = 3
 script = ExtResource("5_q2bbb")
 zoom = Vector2(1.5, 1.5)
 camera_follow = true
@@ -60,6 +66,7 @@ shape = SubResource("RectangleShape2D_q2bbb")
 [node name="Camera Area2" type="Area2D" parent="." unique_id=1578652268]
 position = Vector2(1018, 445)
 scale = Vector2(1.0011129, 1)
+collision_mask = 3
 script = ExtResource("5_q2bbb")
 zoom = Vector2(1, 1)
 

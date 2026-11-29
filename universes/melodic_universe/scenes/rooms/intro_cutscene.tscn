@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ymce4h6tui0n" path="res://universes/melodic_universe/scenes/rooms/intro_drummer.tscn" id="4_pe25s"]
 [ext_resource type="Script" uid="uid://cbs7uj8yji2s5" path="res://universes/melodic_universe/scripts/objects/camera_2d.gd" id="5_0wahv"]
 [ext_resource type="PackedScene" uid="uid://drqrq6d5a24mk" path="res://universes/melodic_universe/scenes/objects/metronome.tscn" id="6_4nhig"]
+[ext_resource type="PackedScene" uid="uid://dpueove7vy633" path="res://universes/melodic_universe/scenes/objects/melodic_companion.tscn" id="6_etxwe"]
 [ext_resource type="Script" uid="uid://brbjqdn38j4mb" path="res://universes/melodic_universe/scripts/objects/camera_helper.gd" id="6_pe25s"]
 [ext_resource type="Script" uid="uid://cl7bcm3xrxusy" path="res://universes/melodic_universe/scripts/rooms/camera_area.gd" id="7_etxwe"]
 
@@ -89,6 +90,7 @@ animation_player = NodePath("Darkness2/AnimationPlayer")
 [node name="Darkness2" type="CanvasLayer" parent="Darkness" unique_id=1488487883]
 
 [node name="ColorRect" type="ColorRect" parent="Darkness/Darkness2" unique_id=349688399]
+visible = false
 offset_left = -4.0
 offset_top = -2.0
 offset_right = 3201.0
@@ -115,6 +117,11 @@ position = Vector2(2560, 0)
 
 [node name="Melodic_Player" parent="." unique_id=993322269 instance=ExtResource("2_veb6k")]
 position = Vector2(71, 279)
+
+[node name="MelodicCompanion" parent="." unique_id=3931550 node_paths=PackedStringArray("target") instance=ExtResource("6_etxwe")]
+position = Vector2(27.99997, 275)
+scale = Vector2(0.1001113, 0.1)
+target = NodePath("../Melodic_Player")
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=1867597829]
 visible = false
