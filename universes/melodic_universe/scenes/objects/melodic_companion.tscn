@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpueove7vy633"]
 
 [ext_resource type="Texture2D" uid="uid://pq3ldccwhslw" path="res://universes/melodic_universe/assets/sprites/dakki/dakki_sprite_idle.PNG" id="1_yrssf"]
-[ext_resource type="Script" uid="uid://dgcwgd2hy7fws" path="res://universes/melodic_universe/scenes/objects/melodic_companion.gd" id="2_uptr2"]
+[ext_resource type="Script" uid="uid://dgcwgd2hy7fws" path="res://universes/melodic_universe/scripts/objects/melodic_companion.gd" id="2_uptr2"]
 [ext_resource type="Texture2D" uid="uid://7xsic1sxn7v4" path="res://universes/melodic_universe/assets/sprites/dakki/dakki_sprite_walk1.PNG" id="3_4nt5r"]
 [ext_resource type="Texture2D" uid="uid://5j450262k6n6" path="res://universes/melodic_universe/assets/sprites/dakki/dakki_sprite_walk2.PNG" id="4_mr8g6"]
 

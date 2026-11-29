@@ -14,6 +14,7 @@ Gee: Yeah, I’ll make a sound and based on how much it echoes, we can know if t
 Dakki: I mean, it’s better than nothing…
 Gee: *Starts humming a song*
 Dakki: I don’t think a song is going to he-
+do MelodicGameManager.player.start_sing()
 do MelodicGameManager.darkness.set_can_fade_out(true)
 do MelodicGameManager.darkness.fade_out()
 do MelodicGameManager.darkness.set_can_fade_out(false)

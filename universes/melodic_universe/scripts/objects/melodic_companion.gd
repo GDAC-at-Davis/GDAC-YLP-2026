@@ -21,7 +21,7 @@ func _physics_process(_delta: float) -> void:
 	velocity = (target_pos - global_position) * follow_speed
 	move_and_slide()
 	
-	if round(velocity.x) != 0 and round(velocity.y) == 0:
+	if round(velocity.x) != 0:
 		anim_player.play("walk")
 	else:
 		if not is_on_floor():

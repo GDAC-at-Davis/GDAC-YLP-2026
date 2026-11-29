@@ -111,15 +111,16 @@ sources/0 = SubResource("TileSetAtlasSource_okndk")
 gradient = SubResource("Gradient_1jarb")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhuri"]
-size = Vector2(67, 313)
+size = Vector2(63, 75.5)
 
 [node name="Test Level" type="Node2D" unique_id=1728698247]
 
 [node name="Background" type="TextureRect" parent="." unique_id=1566023465]
+texture_filter = 1
 offset_left = -3.0
 offset_top = -13.0
-offset_right = 650.0
-offset_bottom = 350.0
+offset_right = 644.0
+offset_bottom = 347.0
 texture = ExtResource("1_ga3bl")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1695448691]
@@ -136,11 +137,19 @@ offset_bottom = 312.0
 texture = SubResource("GradientTexture2D_aidrw")
 
 [node name="TransitionArea" type="Area2D" parent="." unique_id=1635345515]
+collision_mask = 3
 script = ExtResource("2_a4050")
 scene_to_load = &"uid://b2xduotatihdc"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=1098858437]
-position = Vector2(34.5, 157)
+position = Vector2(32.5, 275.75)
 shape = SubResource("RectangleShape2D_xhuri")
+
+[node name="Label" type="Label" parent="TransitionArea" unique_id=352991855]
+offset_left = -2.0
+offset_top = 213.0
+offset_right = 75.0
+offset_bottom = 236.0
+text = "start here"
 
 [connection signal="body_entered" from="TransitionArea" to="TransitionArea" method="_on_body_entered"]

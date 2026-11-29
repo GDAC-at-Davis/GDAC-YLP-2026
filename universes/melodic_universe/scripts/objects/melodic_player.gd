@@ -51,11 +51,9 @@ func _physics_process(delta):
 		if not (MelodicGameManager.darkness == null):
 			if (MelodicGameManager.darkness.can_fade_out):
 				start_sing()
-				sfx.play()
 				MelodicGameManager.darkness.fade_out()
 		else:
 			start_sing()
-			sfx.play()
 
 	# Debug: Detecting button inputs 
 	# custom_1: shift, space
@@ -67,6 +65,7 @@ func _physics_process(delta):
 			#print(i)
 func start_sing():
 	is_singing = true
+	sfx.play()
 	anim_player.play("sing")
 	
 func _on_animation_finished(anim_name):

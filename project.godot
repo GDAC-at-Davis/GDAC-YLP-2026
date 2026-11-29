@@ -26,7 +26,7 @@ MelodicSceneLoader="*uid://dltpj1hjni5x8"
 
 [dialogue_manager]
 
-runtime/balloon_path="res://universes/test_universe/dialogue/balloon/balloon.tscn"
+runtime/balloon_path="res://universes/melodic_universe/dialogue/balloon/balloon.tscn"
 
 [display]
 
