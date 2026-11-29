@@ -12,7 +12,8 @@ class_name DFMSPlayer
 #   b = Run
 #   custom_1 = Equip Mask
 
-
+@export_group("Dependencies")
+@export var camera: Camera2D
 @export_group("Controls")
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var jump_action: StringName
 @export_custom(PROPERTY_HINT_INPUT_NAME, "") var crouch_action: StringName
@@ -31,6 +32,17 @@ var crouch_speed = 150.0
 var crouching = false
 var Mask = false
 var sprinting = false
+
+
+func _ready():
+	super()
+	dfmsGameManager.exit_player_active_mode.connect(_on_exit_player_active_mode)
+
+
+func _initialize():
+	dfmsGameManager.request_game_state_change.emit(dfmsGameManager.GameState.ACTIVE)
+	dfmsGameManager.request_change_active_camera.emit(camera)
+
 
 func _physics_process(delta):
 	
@@ -96,9 +108,16 @@ func mask(delta):
 
 
 func _switch_to_selection_mode():
-	
 	dfmsGameManager.request_game_state_change.emit(dfmsGameManager.GameState.SELECTION)
 
+
+func _on_enter_player_active_mode():
+	super()
+	dfmsGameManager.request_change_active_camera.emit(camera)
+
+
+func _on_exit_player_active_mode():
+	dfmsGameManager.request_disengage_camera.emit(camera)
 
 
 func _unhandled_input(event: InputEvent) -> void:
