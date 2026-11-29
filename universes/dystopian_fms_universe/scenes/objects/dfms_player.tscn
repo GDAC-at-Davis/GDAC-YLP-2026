@@ -24,3 +24,4 @@ texture = ExtResource("2_qgypb")
 shape = SubResource("RectangleShape2D_qnbew")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2075840542]
+position_smoothing_enabled = true
