@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bla5gxp571h12"]
+
+[ext_resource type="Script" uid="uid://cfgw44sqhhf86" path="res://universes/dystopian_fms_universe/scripts/objects/enemy.gd" id="1_gcui7"]
+[ext_resource type="Texture2D" uid="uid://cedq6vvx5igdy" path="res://universes/test_universe/assets/sprites/test_player.png" id="2_p53mr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h050"]
+size = Vector2(26, 45)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=526358275]
+script = ExtResource("1_gcui7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=265678394]
+shape = SubResource("RectangleShape2D_7h050")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1206809864]
+texture = ExtResource("2_p53mr")
