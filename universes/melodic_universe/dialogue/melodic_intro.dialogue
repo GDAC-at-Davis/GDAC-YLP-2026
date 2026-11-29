@@ -17,6 +17,7 @@ Dakki: I don’t think a song is going to he-
 do MelodicGameManager.darkness.set_can_fade_out(true)
 do MelodicGameManager.darkness.fade_out()
 do MelodicGameManager.darkness.set_can_fade_out(false)
+do MelodicGameManager.player.set_can_play_sound(true)
 Dakki: Woah!
 Gee: No way! The song is illuminating everything just enough to see!
 Dakki: Hey wait, keep singing! Everything is going back to darkness when you’re not!
@@ -79,6 +80,6 @@ Gee: Idol girl, I kinda like that.
 Dakki: Okay let me get setup.
 do MelodicGameManager.darkness.fade_out_continuously(true)
 do MelodicGameManager.metronome.mute_metronome(false)
-do MelodicGameManager.darkness.set_can_fade_out(false)
+#do MelodicGameManager.darkness.set_can_fade_out(false)
 Gee: Woah! Alright let’s find the music!
 => END

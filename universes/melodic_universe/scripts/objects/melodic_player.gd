@@ -4,6 +4,7 @@ var speed = 300.0
 var jump_speed = -400.0
 var movement_stasis : bool = false
 var in_dialogue : bool = false
+@onready var sfx = $Sfx
 
 func _ready() -> void:
 	pass
@@ -30,13 +31,13 @@ func _physics_process(delta):
 	move_and_slide()
 	
 	# Beat sync
+	
 	if Input.is_action_just_pressed("melodic-beat"):
 		print("Pressed E")
 		MelodicGameManager.metronome.print_on_beat()
-
+		sfx.play()
 		if not (MelodicGameManager.darkness == null):
 			MelodicGameManager.darkness.fade_out()
-	
 	# Debug: Detecting button inputs 
 	# custom_1: shift, space
 	# custom_2: q
