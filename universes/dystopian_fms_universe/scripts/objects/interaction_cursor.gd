@@ -19,6 +19,9 @@ signal cursor_exit_selection
 
 @export_group("Dependencies")
 @export var interaction_zone: DFMSInteractableZone
+@export_group("Controls")
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var select_hovered_interactable: StringName
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var exit_selection_mode: StringName
 @export_group("")
 @export var is_active: bool
 @export var cursor_move_speed: float = 200.0
@@ -43,6 +46,16 @@ func _physics_process(delta: float) -> void:
 	_move_direction.y = Input.get_action_strength("down") - Input.get_action_strength("up")
 	velocity = _move_direction.normalized() * cursor_move_speed * delta
 	move_and_slide()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(select_hovered_interactable):
+		_select_hovered_object()
+	elif event.is_action_pressed(exit_selection_mode):
+		deactivate()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 ## Enables the cursor for movement.
