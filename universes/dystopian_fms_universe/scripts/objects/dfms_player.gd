@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends DFMSGameEntity
 class_name DFMSPlayer
 
 ## Dystopian Face Mask Society Player
@@ -12,6 +12,16 @@ class_name DFMSPlayer
 #   b = Run
 #   custom_1 = Equip Mask
 
+@export_group("Dependencies")
+@export var camera: Camera2D
+@export_group("Controls")
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var jump_action: StringName
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var crouch_action: StringName
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var run_action: StringName
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var equip_mask_action: StringName
+@export_custom(PROPERTY_HINT_INPUT_NAME, "") var enter_selection_action: StringName
+@export_group("")
+
 
 #PLAYER SPEEDS
 var speed = 300.0
@@ -22,6 +32,18 @@ var crouch_speed = 150.0
 var crouching = false
 var Mask = false
 var sprinting = false
+
+
+func _ready():
+	super()
+	_initialize()
+	dfmsGameManager.exit_player_active_mode.connect(_on_exit_player_active_mode)
+	dfmsGameManager.player = self
+
+
+func _initialize():
+	dfmsGameManager.request_game_state_change.emit(dfmsGameManager.GameState.ACTIVE)
+
 
 func _physics_process(delta):
 	
@@ -59,7 +81,7 @@ func _physics_process(delta):
 	
 	if direction != 0:
 		var facing_right = direction > 0
-		$AnimatedSprite2D.flip_h = !facing_right
+		$Sprite2D.flip_h = !facing_right
 
 	move_and_slide()
 	
@@ -84,3 +106,22 @@ func mask(delta):
 		Mask = false
 		Mask_Timer += delta
 		Mask_Timer = min(Mask_Timer, 10.0)
+
+
+func _switch_to_selection_mode():
+	dfmsGameManager.request_game_state_change.emit(dfmsGameManager.GameState.SELECTION)
+
+
+func _on_enter_player_active_mode():
+	super()
+	dfmsGameManager.request_change_active_camera.emit(camera)
+
+
+func _on_exit_player_active_mode():
+	dfmsGameManager.request_disengage_camera.emit(camera)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(enter_selection_action):
+		dfmsGameManager.request_game_state_change.emit(dfmsGameManager.GameState.SELECTION)
+		get_viewport().set_input_as_handled()

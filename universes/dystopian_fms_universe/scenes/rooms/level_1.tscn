@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://b00nykr3emhyo" path="res://universes/test_universe/scripts/objects/camera_2d.gd" id="5_aq8v0"]
 [ext_resource type="Script" uid="uid://dwxy06ig3n53d" path="res://universes/test_universe/scripts/objects/camera_helper.gd" id="6_qg15l"]
 [ext_resource type="Script" uid="uid://bv7ld76jla66e" path="res://universes/test_universe/scripts/rooms/camera_area.gd" id="7_iws2d"]
+[ext_resource type="PackedScene" uid="uid://p8tp76raq6wl" path="res://universes/dystopian_fms_universe/scenes/objects/interaction_cursor.tscn" id="8_qnkiq"]
+[ext_resource type="PackedScene" uid="uid://c36oxdyricnq2" path="res://universes/dystopian_fms_universe/scenes/objects/base_interactable_object.tscn" id="9_4ahq8"]
+[ext_resource type="Shader" uid="uid://c6v0brklbwvc2" path="res://universes/dystopian_fms_universe/scripts/shaders/interactable_object.gdshader" id="10_2datq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ictb"]
 size = Vector2(639.2885, 311)
@@ -16,9 +19,38 @@ size = Vector2(639.2885, 311)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck0hu"]
 size = Vector2(639.2885, 312)
 
-[node name="World" type="Node" unique_id=1562650878 node_paths=PackedStringArray("player", "camera", "buddy")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2datq"]
+resource_local_to_scene = true
+shader = ExtResource("10_2datq")
+shader_parameter/is_glowing = false
+shader_parameter/is_wavering = true
+shader_parameter/glow_amount = 0.5
+shader_parameter/glow_color = Color(0.15294118, 0.5647059, 0.88235295, 1)
+shader_parameter/wavering_range = 0.2
+shader_parameter/wavering_speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aq8v0"]
+resource_local_to_scene = true
+shader = ExtResource("10_2datq")
+shader_parameter/is_glowing = false
+shader_parameter/is_wavering = true
+shader_parameter/glow_amount = 0.5
+shader_parameter/glow_color = Color(0.15294118, 0.5647059, 0.88235295, 1)
+shader_parameter/wavering_range = 0.2
+shader_parameter/wavering_speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qg15l"]
+resource_local_to_scene = true
+shader = ExtResource("10_2datq")
+shader_parameter/is_glowing = false
+shader_parameter/is_wavering = true
+shader_parameter/glow_amount = 0.5
+shader_parameter/glow_color = Color(0.15294118, 0.5647059, 0.88235295, 1)
+shader_parameter/wavering_range = 0.2
+shader_parameter/wavering_speed = 1.0
+
+[node name="World" type="Node" unique_id=1562650878 node_paths=PackedStringArray("camera", "buddy")]
 script = ExtResource("1_kawvu")
-player = NodePath("")
 camera = NodePath("Test Camera2D")
 buddy = NodePath("Test CameraHelper")
 
@@ -32,6 +64,7 @@ position = Vector2(115, 284)
 
 [node name="Test Camera2D" type="Camera2D" parent="." unique_id=1507087289]
 position = Vector2(320, 180)
+enabled = false
 script = ExtResource("5_aq8v0")
 
 [node name="Test CameraHelper" type="Node2D" parent="." unique_id=347084110]
@@ -67,6 +100,20 @@ shape = SubResource("RectangleShape2D_ck0hu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera Area2/CollisionShape2D/Camera Point" unique_id=877151625]
 shape = SubResource("RectangleShape2D_irbbj")
+
+[node name="InteractionCursor" parent="." unique_id=975381420 instance=ExtResource("8_qnkiq")]
+
+[node name="BaseInteractableObject" parent="." unique_id=400370939 instance=ExtResource("9_4ahq8")]
+material = SubResource("ShaderMaterial_2datq")
+position = Vector2(326, 247)
+
+[node name="BaseInteractableObject2" parent="." unique_id=1693079295 instance=ExtResource("9_4ahq8")]
+material = SubResource("ShaderMaterial_aq8v0")
+position = Vector2(481, 160)
+
+[node name="BaseInteractableObject3" parent="." unique_id=1571259003 instance=ExtResource("9_4ahq8")]
+material = SubResource("ShaderMaterial_qg15l")
+position = Vector2(108, 132)
 
 [connection signal="body_entered" from="Camera Area" to="Camera Area" method="_on_body_entered"]
 [connection signal="body_exited" from="Camera Area" to="Camera Area" method="_on_body_exited"]

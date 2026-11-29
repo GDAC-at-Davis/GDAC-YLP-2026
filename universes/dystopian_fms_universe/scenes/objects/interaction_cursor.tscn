@@ -1,17 +1,27 @@
 [gd_scene format=3 uid="uid://p8tp76raq6wl"]
 
 [ext_resource type="Script" uid="uid://dadoblvoy6qa4" path="res://universes/dystopian_fms_universe/scripts/objects/interaction_cursor.gd" id="1_ugy7n"]
+[ext_resource type="Texture2D" uid="uid://1sb8qu7clesq" path="res://icon.svg" id="2_e0c7p"]
 [ext_resource type="Script" uid="uid://b2ygablvbr07h" path="res://universes/dystopian_fms_universe/scripts/objects/interactable_zone.gd" id="2_x05gx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0c7p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xcsdh"]
 
-[node name="InteractionCursor" type="CharacterBody2D" unique_id=975381420 node_paths=PackedStringArray("interaction_zone")]
+[node name="InteractionCursor" type="CharacterBody2D" unique_id=975381420 node_paths=PackedStringArray("interaction_zone", "camera")]
+z_index = 9
 script = ExtResource("1_ugy7n")
 interaction_zone = NodePath("InteractionZone")
+camera = NodePath("Camera2D")
+select_hovered_interactable = &"a"
+exit_selection_mode = &"custom_2"
+cursor_move_speed = 4000.0
+active_in_player_active_mode = false
+active_in_selection_mode = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1868401947]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_e0c7p")
 
 [node name="InteractionZone" type="Area2D" parent="." unique_id=829048039]
 script = ExtResource("2_x05gx")
@@ -21,3 +31,8 @@ shape = SubResource("RectangleShape2D_e0c7p")
 
 [node name="BoundaryCheckBox" type="CollisionShape2D" parent="." unique_id=95251352]
 shape = SubResource("RectangleShape2D_xcsdh")
+disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=293811885]
+enabled = false
+position_smoothing_enabled = true

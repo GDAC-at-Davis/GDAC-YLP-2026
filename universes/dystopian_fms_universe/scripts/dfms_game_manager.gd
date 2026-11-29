@@ -7,6 +7,7 @@ extends Node
 
 
 enum GameState {
+	NULL_STATE = -1,
 	ACTIVE,
 	SELECTION,
 	DIALOGUE,
@@ -38,7 +39,10 @@ var current_room
 var player: CharacterBody2D
 var buddy: Node
 
-var _current_state: GameState = GameState.PAUSED
+## Maintains a queue for game state so we can layer and remember game state
+var _state_queue: Array[GameState] = []
+var _current_state: GameState = GameState.NULL_STATE
+
 
 ## Maintains a queue for cameras so that cameras don't have to fight
 ## over priority.
@@ -49,6 +53,8 @@ var active_camera: Camera2D = null
 func _ready() -> void:
 	request_change_active_camera.connect(_on_request_change_active_camera)
 	request_disengage_camera.connect(_on_request_disengage_active_camera)
+	request_game_state_change.connect(_on_request_game_state_change)
+	request_game_state_exit.connect(_on_request_game_state_exit)
 	set_game_state(GameState.PAUSED)
 	pass
 	#var room = get_node_or_null("/root/Room")
@@ -89,16 +95,21 @@ func set_game_state(new_state: GameState):
 				exit_dialogue_mode.emit()
 			GameState.PAUSED:
 				exit_paused_mode.emit()
-	match new_state:
-		GameState.ACTIVE:
-			enter_player_active_mode.emit()
-		GameState.SELECTION:
-			enter_selection_mode.emit(player.global_position)
-		GameState.DIALOGUE:
-			enter_dialogue_mode.emit()
-		GameState.PAUSED:
-			enter_paused_mode.emit()
-	_current_state = new_state
+			_:
+				pass
+		match new_state:
+			GameState.ACTIVE:
+				enter_player_active_mode.emit()
+			GameState.SELECTION:
+				enter_selection_mode.emit(player.global_position)
+			GameState.DIALOGUE:
+				enter_dialogue_mode.emit()
+			GameState.PAUSED:
+				enter_paused_mode.emit()
+			_:
+				push_error("DFMSGameManger tried to enter bad state.")
+				return
+		_current_state = new_state
 
 
 func _update_camera_queue():
@@ -109,6 +120,14 @@ func _update_camera_queue():
 		active_camera.enabled = true
 
 
+func _update_state_queue():
+	print(_state_queue)
+	if not _state_queue.is_empty():
+		set_game_state(_state_queue.front())
+	else:
+		push_error("DFMSGameManager tried to set game state to empty state.")
+
+
 func _on_request_change_active_camera(new_cam: Camera2D):
 	_camera_queue.push_front(new_cam)
 	_update_camera_queue()
@@ -116,6 +135,7 @@ func _on_request_change_active_camera(new_cam: Camera2D):
 
 func _on_request_disengage_active_camera(cam: Camera2D):
 	if _camera_queue.has(cam):
+		cam.enabled = false
 		_camera_queue.erase(cam)
 		_update_camera_queue()
 	else:
@@ -123,4 +143,13 @@ func _on_request_disengage_active_camera(cam: Camera2D):
 
 
 func _on_request_game_state_change(new_state: GameState):
-	set_game_state(new_state)
+	_state_queue.push_front(new_state)
+	_update_state_queue()
+
+
+func _on_request_game_state_exit(state: GameState):
+	if _state_queue.has(state):
+		_state_queue.erase(state)
+		_update_state_queue()
+	else:
+		push_error("DFMSGameManager tried to exit nonexistent state.")
