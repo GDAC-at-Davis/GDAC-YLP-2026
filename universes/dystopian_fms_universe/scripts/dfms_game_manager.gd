@@ -21,6 +21,8 @@ signal request_game_state_change(new_state: GameState) # Currently unhandled
 signal request_game_state_exit(state: GameState) # Currently unhandled
 
 # Outgoing Signals: Manager emits these, other objects will handle.
+signal selection_paused # A shallow pause to enter selection mode
+signal selection_unpaused # A shallow unpause to exit selection mode
 signal enter_selection_mode(player_position: Vector2)
 signal exit_selection_mode
 signal enter_player_active_mode

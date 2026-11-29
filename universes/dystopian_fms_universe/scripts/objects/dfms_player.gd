@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends DFMSGameEntity
 class_name DFMSPlayer
 
 ## Dystopian Face Mask Society Player

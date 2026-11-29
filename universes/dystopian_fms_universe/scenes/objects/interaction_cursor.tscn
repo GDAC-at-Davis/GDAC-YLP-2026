@@ -10,6 +10,7 @@
 [node name="InteractionCursor" type="CharacterBody2D" unique_id=975381420 node_paths=PackedStringArray("interaction_zone")]
 script = ExtResource("1_ugy7n")
 interaction_zone = NodePath("InteractionZone")
+pauses_in_selection_mode = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1868401947]
 
