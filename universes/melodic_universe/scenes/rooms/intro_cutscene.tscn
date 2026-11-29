@@ -67,7 +67,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rfx53"]
-size = Vector2(3195.4436, 484.5)
+size = Vector2(3193.4458, 357.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sb32t"]
 
@@ -100,10 +100,9 @@ libraries/ = SubResource("AnimationLibrary_u3xjx")
 speed_scale = 0.6
 
 [node name="Test Level" parent="." unique_id=1728698247 instance=ExtResource("1_1k7yj")]
-position = Vector2(3, 1)
 
 [node name="Test Level2" parent="." unique_id=876005656 instance=ExtResource("1_1k7yj")]
-position = Vector2(641, 0)
+position = Vector2(640, 0)
 
 [node name="Test Level3" parent="." unique_id=745667629 instance=ExtResource("1_1k7yj")]
 position = Vector2(1280, 0)
@@ -118,6 +117,7 @@ position = Vector2(2560, 0)
 position = Vector2(71, 279)
 
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=1867597829]
+visible = false
 position = Vector2(320, 180)
 script = ExtResource("5_0wahv")
 
@@ -132,7 +132,7 @@ zoom = Vector2(1, 1)
 camera_follow = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera Area3" unique_id=841352332]
-position = Vector2(1278.0778, 81.75)
+position = Vector2(1279.0764, 18.25)
 shape = SubResource("RectangleShape2D_rfx53")
 
 [node name="Camera Point" type="Area2D" parent="Camera Area3/CollisionShape2D" unique_id=268742071 groups=["camera point"]]

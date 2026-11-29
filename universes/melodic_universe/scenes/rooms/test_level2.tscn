@@ -113,6 +113,6 @@ tile_set = SubResource("TileSet_qnbew")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1340626746]
 z_index = -19
-offset_right = 638.0
+offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 1)
