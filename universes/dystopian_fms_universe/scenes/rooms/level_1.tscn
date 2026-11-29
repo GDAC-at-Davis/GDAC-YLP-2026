@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b00nykr3emhyo" path="res://universes/test_universe/scripts/objects/camera_2d.gd" id="5_aq8v0"]
 [ext_resource type="Script" uid="uid://dwxy06ig3n53d" path="res://universes/test_universe/scripts/objects/camera_helper.gd" id="6_qg15l"]
 [ext_resource type="Script" uid="uid://bv7ld76jla66e" path="res://universes/test_universe/scripts/rooms/camera_area.gd" id="7_iws2d"]
+[ext_resource type="PackedScene" uid="uid://p8tp76raq6wl" path="res://universes/dystopian_fms_universe/scenes/objects/interaction_cursor.tscn" id="8_qnkiq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ictb"]
 size = Vector2(639.2885, 311)
@@ -16,9 +17,8 @@ size = Vector2(639.2885, 311)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck0hu"]
 size = Vector2(639.2885, 312)
 
-[node name="World" type="Node" unique_id=1562650878 node_paths=PackedStringArray("player", "camera", "buddy")]
+[node name="World" type="Node" unique_id=1562650878 node_paths=PackedStringArray("camera", "buddy")]
 script = ExtResource("1_kawvu")
-player = NodePath("")
 camera = NodePath("Test Camera2D")
 buddy = NodePath("Test CameraHelper")
 
@@ -67,6 +67,9 @@ shape = SubResource("RectangleShape2D_ck0hu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera Area2/CollisionShape2D/Camera Point" unique_id=877151625]
 shape = SubResource("RectangleShape2D_irbbj")
+
+[node name="InteractionCursor" parent="." unique_id=975381420 instance=ExtResource("8_qnkiq")]
+is_active = true
 
 [connection signal="body_entered" from="Camera Area" to="Camera Area" method="_on_body_entered"]
 [connection signal="body_exited" from="Camera Area" to="Camera Area" method="_on_body_exited"]
