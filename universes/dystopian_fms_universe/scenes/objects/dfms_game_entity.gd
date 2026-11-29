@@ -16,11 +16,14 @@ func _ready():
 
 func _on_enter_player_active_mode():
 	set_physics_process(active_in_player_active_mode)
+	set_process_unhandled_input(active_in_player_active_mode)
 
 
-func _on_enter_selection_mode():
+func _on_enter_selection_mode(_pos):
 	set_physics_process(active_in_selection_mode)
+	set_process_unhandled_input(active_in_selection_mode)
 
 
 func _on_enter_dialogue_mode():
 	set_physics_process(active_in_dialogue_mode)
+	set_process_unhandled_input(active_in_dialogue_mode)

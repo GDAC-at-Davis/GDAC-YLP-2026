@@ -121,6 +121,7 @@ func _update_camera_queue():
 
 
 func _update_state_queue():
+	print(_state_queue)
 	if not _state_queue.is_empty():
 		set_game_state(_state_queue.front())
 	else:
@@ -134,6 +135,7 @@ func _on_request_change_active_camera(new_cam: Camera2D):
 
 func _on_request_disengage_active_camera(cam: Camera2D):
 	if _camera_queue.has(cam):
+		cam.enabled = false
 		_camera_queue.erase(cam)
 		_update_camera_queue()
 	else:

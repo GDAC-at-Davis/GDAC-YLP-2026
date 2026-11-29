@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dwxy06ig3n53d" path="res://universes/test_universe/scripts/objects/camera_helper.gd" id="6_qg15l"]
 [ext_resource type="Script" uid="uid://bv7ld76jla66e" path="res://universes/test_universe/scripts/rooms/camera_area.gd" id="7_iws2d"]
 [ext_resource type="PackedScene" uid="uid://p8tp76raq6wl" path="res://universes/dystopian_fms_universe/scenes/objects/interaction_cursor.tscn" id="8_qnkiq"]
+[ext_resource type="PackedScene" uid="uid://c36oxdyricnq2" path="res://universes/dystopian_fms_universe/scenes/objects/base_interactable_object.tscn" id="9_4ahq8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ictb"]
 size = Vector2(639.2885, 311)
@@ -32,6 +33,7 @@ position = Vector2(115, 284)
 
 [node name="Test Camera2D" type="Camera2D" parent="." unique_id=1507087289]
 position = Vector2(320, 180)
+enabled = false
 script = ExtResource("5_aq8v0")
 
 [node name="Test CameraHelper" type="Node2D" parent="." unique_id=347084110]
@@ -69,7 +71,15 @@ shape = SubResource("RectangleShape2D_ck0hu")
 shape = SubResource("RectangleShape2D_irbbj")
 
 [node name="InteractionCursor" parent="." unique_id=975381420 instance=ExtResource("8_qnkiq")]
-is_active = true
+
+[node name="BaseInteractableObject" parent="." unique_id=400370939 instance=ExtResource("9_4ahq8")]
+position = Vector2(326, 247)
+
+[node name="BaseInteractableObject2" parent="." unique_id=1693079295 instance=ExtResource("9_4ahq8")]
+position = Vector2(481, 160)
+
+[node name="BaseInteractableObject3" parent="." unique_id=1571259003 instance=ExtResource("9_4ahq8")]
+position = Vector2(108, 132)
 
 [connection signal="body_entered" from="Camera Area" to="Camera Area" method="_on_body_entered"]
 [connection signal="body_exited" from="Camera Area" to="Camera Area" method="_on_body_exited"]

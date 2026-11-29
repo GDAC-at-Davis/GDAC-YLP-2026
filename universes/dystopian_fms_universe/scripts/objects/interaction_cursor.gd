@@ -43,6 +43,7 @@ func _ready():
 		_hovered_zones_queue.clear()
 		_currently_hovered_zone = null
 		set_physics_process(false)
+		camera.enabled = false
 		dfmsGameManager.request_disengage_camera.emit(camera)
 	interaction_zone.area_entered.connect(_on_area_entered)
 	interaction_zone.area_exited.connect(_on_area_exited)
@@ -57,6 +58,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not is_active:
+		return
 	if event.is_action_pressed(select_hovered_interactable):
 		_select_hovered_object()
 	elif event.is_action_pressed(exit_selection_mode):
@@ -112,10 +115,13 @@ func _update_hovered_zones_queue():
 	var temp_hovered_zone = _currently_hovered_zone
 	_currently_hovered_zone = _hovered_zones_queue.front()
 	if _currently_hovered_zone != temp_hovered_zone:
-		_currently_hovered_zone.hovered.emit()
-		temp_hovered_zone.dehovered.emit()
+		if _currently_hovered_zone:
+			_currently_hovered_zone.hovered.emit()
+		if temp_hovered_zone:
+			temp_hovered_zone.dehovered.emit()
 
 
 func _on_cursor_enter_selection(player_position: Vector2):
+	print("as")
 	global_position = player_position
 	activate()

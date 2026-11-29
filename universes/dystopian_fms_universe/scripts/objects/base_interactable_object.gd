@@ -9,7 +9,7 @@ class_name DFMSInteractableObject
 @export var is_currently_active: bool = true:
 	set(new_value):
 		is_currently_active = new_value
-		set_instance_shader_parameter("is_glowing", new_value)
+		material.set_shader_parameter("is_glowing", new_value)
 	get:
 		return is_currently_active
 @export var has_collision: bool = false:
@@ -18,3 +18,17 @@ class_name DFMSInteractableObject
 		has_collision = new_collision
 	get:
 		return has_collision
+
+
+func _ready():
+	dfmsGameManager.enter_selection_mode.connect(_on_enter_selection_mode)
+	dfmsGameManager.exit_selection_mode.connect(_on_exit_selection_mode)
+
+
+func _on_enter_selection_mode(_pos):
+	print("GLOW")
+	is_currently_active = true
+
+
+func _on_exit_selection_mode():
+	is_currently_active = false

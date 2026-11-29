@@ -6,8 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qnbew"]
 size = Vector2(26, 45)
 
-[node name="DFMSPlayer" type="CharacterBody2D" unique_id=1148202122]
+[node name="DFMSPlayer" type="CharacterBody2D" unique_id=1148202122 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_hygc3")
+camera = NodePath("Camera2D")
 jump_action = &"a"
 crouch_action = &"down"
 run_action = &"b"

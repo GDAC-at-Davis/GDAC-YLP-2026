@@ -36,12 +36,13 @@ var sprinting = false
 
 func _ready():
 	super()
+	_initialize()
 	dfmsGameManager.exit_player_active_mode.connect(_on_exit_player_active_mode)
+	dfmsGameManager.player = self
 
 
 func _initialize():
 	dfmsGameManager.request_game_state_change.emit(dfmsGameManager.GameState.ACTIVE)
-	dfmsGameManager.request_change_active_camera.emit(camera)
 
 
 func _physics_process(delta):
