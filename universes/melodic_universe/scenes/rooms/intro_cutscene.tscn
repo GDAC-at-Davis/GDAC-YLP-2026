@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://ymce4h6tui0n" path="res://universes/melodic_universe/scenes/rooms/intro_drummer.tscn" id="4_pe25s"]
 [ext_resource type="Script" uid="uid://cbs7uj8yji2s5" path="res://universes/melodic_universe/scripts/objects/camera_2d.gd" id="5_0wahv"]
 [ext_resource type="PackedScene" uid="uid://drqrq6d5a24mk" path="res://universes/melodic_universe/scenes/objects/metronome.tscn" id="6_4nhig"]
-[ext_resource type="AudioStream" uid="uid://cbqgc2gmq81ek" path="res://universes/melodic_universe/assets/audio/sfx.mp3" id="6_etxwe"]
 [ext_resource type="Script" uid="uid://brbjqdn38j4mb" path="res://universes/melodic_universe/scripts/objects/camera_helper.gd" id="6_pe25s"]
 [ext_resource type="Script" uid="uid://cl7bcm3xrxusy" path="res://universes/melodic_universe/scripts/rooms/camera_area.gd" id="7_etxwe"]
 
@@ -68,7 +67,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rfx53"]
-size = Vector2(3197.4414, 311)
+size = Vector2(3195.4436, 484.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sb32t"]
 
@@ -118,13 +117,6 @@ position = Vector2(2560, 0)
 [node name="Melodic_Player" parent="." unique_id=993322269 instance=ExtResource("2_veb6k")]
 position = Vector2(71, 279)
 
-[node name="Sfx" type="AudioStreamPlayer" parent="Melodic_Player" unique_id=1327631517]
-stream = ExtResource("6_etxwe")
-volume_db = -24.176
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Melodic_Player" unique_id=2129840537]
-stream = ExtResource("6_etxwe")
-
 [node name="Camera2D2" type="Camera2D" parent="." unique_id=1867597829]
 position = Vector2(320, 180)
 script = ExtResource("5_0wahv")
@@ -140,8 +132,7 @@ zoom = Vector2(1, 1)
 camera_follow = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera Area3" unique_id=841352332]
-visible = false
-position = Vector2(1279.0765, -5)
+position = Vector2(1278.0778, 81.75)
 shape = SubResource("RectangleShape2D_rfx53")
 
 [node name="Camera Point" type="Area2D" parent="Camera Area3/CollisionShape2D" unique_id=268742071 groups=["camera point"]]

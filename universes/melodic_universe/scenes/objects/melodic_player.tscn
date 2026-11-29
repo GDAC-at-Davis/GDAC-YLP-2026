@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bnvtxs503raym" path="res://universes/melodic_universe/scripts/objects/melodic_player.gd" id="1_1v06l"]
 [ext_resource type="Texture2D" uid="uid://b13asnn6ggihi" path="res://universes/melodic_universe/assets/sprites/gee_placeholder.jpg" id="2_h8ekt"]
+[ext_resource type="AudioStream" uid="uid://66tu4yfmxjtb" path="res://universes/melodic_universe/assets/audio/singing_sfx_temp.wav" id="3_h8ekt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qnbew"]
 size = Vector2(26, 45)
@@ -16,3 +17,7 @@ texture = ExtResource("2_h8ekt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1556139949]
 shape = SubResource("RectangleShape2D_qnbew")
+
+[node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=204720482]
+stream = ExtResource("3_h8ekt")
+volume_db = -24.176
