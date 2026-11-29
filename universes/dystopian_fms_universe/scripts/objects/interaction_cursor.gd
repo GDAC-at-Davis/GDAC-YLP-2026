@@ -33,6 +33,7 @@ var _currently_hovered_zone: DFMSInteractableZone
 
 
 func _ready():
+	super()
 	if is_active:
 		visible = true
 		set_physics_process(true)
@@ -84,6 +85,14 @@ func deactivate():
 	dfmsGameManager.request_game_state_exit.emit(dfmsGameManager.GameState.SELECTION)
 
 
+func _select_hovered_object():
+	if _currently_hovered_zone == null:
+		pass
+	else:
+		cursor_selected_interactable.emit(_currently_hovered_zone.host)
+		deactivate()
+
+
 func _on_area_entered(area: Area2D):
 	if area is DFMSInteractableZone:
 		_hovered_zones_queue.push_front(area)
@@ -105,14 +114,6 @@ func _update_hovered_zones_queue():
 	if _currently_hovered_zone != temp_hovered_zone:
 		_currently_hovered_zone.hovered.emit()
 		temp_hovered_zone.dehovered.emit()
-
-
-func _select_hovered_object():
-	if _currently_hovered_zone == null:
-		pass
-	else:
-		cursor_selected_interactable.emit(_currently_hovered_zone.host)
-		deactivate()
 
 
 func _on_cursor_enter_selection(player_position: Vector2):
