@@ -8,10 +8,15 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hofs"]
 size = Vector2(23.625, 20)
 
-[node name="BaseInteractableObject" type="StaticBody2D" unique_id=400370939]
+[node name="BaseInteractableObject" type="StaticBody2D" unique_id=400370939 node_paths=PackedStringArray("collision_box", "sprite", "interact_zone")]
 material = ExtResource("1_150l1")
 script = ExtResource("2_5hofs")
+collision_box = NodePath("CollisionBox")
+sprite = NodePath("Sprite2D")
+interact_zone = NodePath("InteractableZone")
 is_currently_active = false
+hover_color = Color(1, 1, 1, 1)
+glow_color = Color(0.22352941, 0.6745098, 1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=224746127]
 use_parent_material = true

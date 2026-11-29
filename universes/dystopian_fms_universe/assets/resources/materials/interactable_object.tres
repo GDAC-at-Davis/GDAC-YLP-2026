@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://c6v0brklbwvc2" path="res://universes/dystopian_fms_universe/scripts/shaders/interactable_object.gdshader" id="1_sufqu"]
 
 [resource]
+resource_local_to_scene = true
 shader = ExtResource("1_sufqu")
 shader_parameter/is_glowing = false
 shader_parameter/is_wavering = true
