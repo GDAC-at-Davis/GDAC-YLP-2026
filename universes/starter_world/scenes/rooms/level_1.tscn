@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d3pid33dp3ii" path="res://universes/starter_world/scenes/objects/player.tscn" id="4_b4pvd"]
 [ext_resource type="Script" uid="uid://6rapwqwl03qo" path="res://universes/starter_world/scripts/objects/camera_2d.gd" id="5_n15j7"]
 [ext_resource type="Script" uid="uid://jlu1lf6a1dlg" path="res://universes/starter_world/scripts/objects/camera_helper.gd" id="6_8rxq5"]
+[ext_resource type="Script" uid="uid://bv7ld76jla66e" path="res://universes/test_universe/scripts/rooms/camera_area.gd" id="6_ifqh1"]
 
 [sub_resource type="Gradient" id="Gradient_mg1bf"]
 colors = PackedColorArray(0.6392157, 0.6627451, 1, 1, 0.53333336, 0.54901963, 1, 1)
@@ -18,6 +19,17 @@ size = Vector2(108.2865, 603.0635)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plqle"]
 size = Vector2(2007.5715, 105.26587)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plvlg"]
+size = Vector2(913.9829, 631)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifqh1"]
+size = Vector2(497.69623, 90.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_077qv"]
+size = Vector2(884.0162, 459)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lsqyw"]
 
 [node name="World" type="Node" unique_id=1562650878 node_paths=PackedStringArray("player", "camera", "buddy")]
 script = ExtResource("1_plvlg")
@@ -59,3 +71,39 @@ shape = SubResource("RectangleShape2D_qnbew")
 [node name="Sky" type="CollisionShape2D" parent="Borders" unique_id=1556685120]
 position = Vector2(959.21423, -375.36707)
 shape = SubResource("RectangleShape2D_plqle")
+
+[node name="Follow Camera Area" type="Area2D" parent="." unique_id=1791976415]
+position = Vector2(319.00003, 160)
+scale = Vector2(1.0011129, 1)
+script = ExtResource("6_ifqh1")
+zoom = Vector2(1.5, 1.5)
+camera_follow = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Follow Camera Area" unique_id=835108338]
+position = Vector2(138.34592, -163.5)
+shape = SubResource("RectangleShape2D_plvlg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Follow Camera Area" unique_id=1180227582]
+position = Vector2(944.94824, 91)
+shape = SubResource("RectangleShape2D_ifqh1")
+
+[node name="Point Camera Area" type="Area2D" parent="." unique_id=524446254]
+position = Vector2(1326, 17)
+scale = Vector2(1.0011129, 1)
+script = ExtResource("6_ifqh1")
+zoom = Vector2(0.8, 0.8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Point Camera Area" unique_id=842514787]
+position = Vector2(74.41724, -107.5)
+shape = SubResource("RectangleShape2D_077qv")
+
+[node name="Camera Point" type="Area2D" parent="Point Camera Area/CollisionShape2D" unique_id=1848509999 groups=["camera point"]]
+position = Vector2(-136.34825, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Point Camera Area/CollisionShape2D/Camera Point" unique_id=2019563792]
+shape = SubResource("RectangleShape2D_lsqyw")
+
+[connection signal="body_entered" from="Follow Camera Area" to="Follow Camera Area" method="_on_body_entered"]
+[connection signal="body_exited" from="Follow Camera Area" to="Follow Camera Area" method="_on_body_exited"]
+[connection signal="body_entered" from="Point Camera Area" to="Point Camera Area" method="_on_body_entered"]
+[connection signal="body_exited" from="Point Camera Area" to="Point Camera Area" method="_on_body_exited"]

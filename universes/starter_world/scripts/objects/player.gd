@@ -1,10 +1,14 @@
 extends CharacterBody2D
 
 var move_speed := 200.0
+var fly_speed := 250.0
 var jump_speed := -400.0
 
 var ground_acceleration = 1600.0
 var ground_friction = 800.0
+
+var fly_acceleration = 1600.0
+var fly_friction = 1200.0
 
 var movement_stasis : bool = false
 var in_dialogue : bool = false

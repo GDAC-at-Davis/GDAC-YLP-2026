@@ -18,4 +18,5 @@ func physics_update(delta: float) -> void:
 	if Input.get_vector("left", "right", "up", "down") != Vector2.ZERO:
 		switch_state.emit(move_state)
 	else:
-		player.velocity = lerp(player.velocity, Vector2(0,0), 10 * delta)
+		player.velocity.x = move_toward(player.velocity.x, 0, player.fly_friction * delta)
+		player.velocity.y = move_toward(player.velocity.y, 0, player.fly_friction * delta)
