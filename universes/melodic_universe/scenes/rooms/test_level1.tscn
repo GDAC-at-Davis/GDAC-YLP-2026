@@ -1,13 +1,8 @@
 [gd_scene format=4 uid="uid://bcfr3rrkl8a0h"]
 
 [ext_resource type="Texture2D" uid="uid://bicniubrvei77" path="res://universes/test_universe/assets/tile art/concreteAutoTile1.png" id="1_7v57x"]
+[ext_resource type="Texture2D" uid="uid://c62u5ve4xf708" path="res://universes/melodic_universe/assets/backgrounds/73145CE1-0C2F-4486-BCD0-00D18EC513F5_4_5005_c.jpeg" id="1_ga3bl"]
 [ext_resource type="Script" uid="uid://1srgl4704f5" path="res://universes/melodic_universe/scripts/rooms/transition_area.gd" id="2_a4050"]
-
-[sub_resource type="Gradient" id="Gradient_mg1bf"]
-colors = PackedColorArray(0.4045111, 0.40451115, 0.4045111, 1, 0.5931336, 0.59313357, 0.59313357, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_qnbew"]
-gradient = SubResource("Gradient_mg1bf")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_okndk"]
 texture = ExtResource("1_7v57x")
@@ -121,9 +116,11 @@ size = Vector2(67, 313)
 [node name="Test Level" type="Node2D" unique_id=1728698247]
 
 [node name="Background" type="TextureRect" parent="." unique_id=1566023465]
-offset_right = 640.0
-offset_bottom = 360.0
-texture = SubResource("GradientTexture2D_qnbew")
+offset_left = -3.0
+offset_top = -13.0
+offset_right = 650.0
+offset_bottom = 350.0
+texture = ExtResource("1_ga3bl")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1695448691]
 texture_filter = 1

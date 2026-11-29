@@ -4,12 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://b0arp4ky138ir" path="res://universes/melodic_universe/scenes/objects/car_and_drum.tscn" id="2_5yo8w"]
 [ext_resource type="PackedScene" uid="uid://cwk7tdokespa4" path="res://universes/melodic_universe/scenes/objects/the_guy.tscn" id="3_n6bma"]
 
-[sub_resource type="Gradient" id="Gradient_mg1bf"]
-colors = PackedColorArray(0.4045111, 0.40451115, 0.4045111, 1, 0.5931336, 0.59313357, 0.59313357, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_qnbew"]
-gradient = SubResource("Gradient_mg1bf")
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_okndk"]
 texture = ExtResource("1_w5nh4")
 0:0/0 = 0
@@ -113,11 +107,6 @@ sources/0 = SubResource("TileSetAtlasSource_okndk")
 
 [node name="Test Level" type="Node2D" unique_id=1728698247]
 
-[node name="Background" type="TextureRect" parent="." unique_id=1566023465]
-offset_right = 640.0
-offset_bottom = 360.0
-texture = SubResource("GradientTexture2D_qnbew")
-
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1695448691]
 texture_filter = 1
 position = Vector2(0, 40)
@@ -129,3 +118,9 @@ position = Vector2(475, 259)
 
 [node name="TheGuy" parent="." unique_id=1823845190 instance=ExtResource("3_n6bma")]
 position = Vector2(321, 266)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=521791078]
+z_index = -24
+offset_right = 644.0
+offset_bottom = 359.0
+color = Color(0.06053035, 0.06053035, 0.060530342, 1)

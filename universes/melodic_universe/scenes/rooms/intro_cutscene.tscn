@@ -90,8 +90,10 @@ animation_player = NodePath("Darkness2/AnimationPlayer")
 [node name="Darkness2" type="CanvasLayer" parent="Darkness" unique_id=1488487883]
 
 [node name="ColorRect" type="ColorRect" parent="Darkness/Darkness2" unique_id=349688399]
-offset_right = 3205.0
-offset_bottom = 360.0
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 3201.0
+offset_bottom = 358.0
 color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Darkness/Darkness2" unique_id=664918906]
@@ -99,9 +101,10 @@ libraries/ = SubResource("AnimationLibrary_u3xjx")
 speed_scale = 0.6
 
 [node name="Test Level" parent="." unique_id=1728698247 instance=ExtResource("1_1k7yj")]
+position = Vector2(3, 1)
 
 [node name="Test Level2" parent="." unique_id=876005656 instance=ExtResource("1_1k7yj")]
-position = Vector2(640, 0)
+position = Vector2(641, 0)
 
 [node name="Test Level3" parent="." unique_id=745667629 instance=ExtResource("1_1k7yj")]
 position = Vector2(1280, 0)
