@@ -36,11 +36,14 @@ func _on_enter_selection_mode(_pos):
 
 func _on_exit_selection_mode():
 	is_currently_active = false
+	_on_dehovered()
 
 
 func _on_hovered():
 	material.set_shader_parameter("glow_color", hover_color)
+	material.set_shader_parameter("is_wavering", false)
 
 
 func _on_dehovered():
 	material.set_shader_parameter("glow_color", glow_color)
+	material.set_shader_parameter("is_wavering", true)
