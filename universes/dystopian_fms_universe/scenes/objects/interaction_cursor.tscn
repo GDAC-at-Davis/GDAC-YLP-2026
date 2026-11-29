@@ -15,7 +15,8 @@ camera = NodePath("Camera2D")
 select_hovered_interactable = &"a"
 exit_selection_mode = &"custom_2"
 cursor_move_speed = 600.0
-pauses_in_selection_mode = false
+active_in_player_active_mode = false
+active_in_selection_mode = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1868401947]
 texture = ExtResource("2_e0c7p")

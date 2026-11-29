@@ -124,7 +124,7 @@ func _update_state_queue():
 	if not _state_queue.is_empty():
 		set_game_state(_state_queue.front())
 	else:
-		push_error("DFMS tried to set game state to empty state.")
+		push_error("DFMSGameManager tried to set game state to empty state.")
 
 
 func _on_request_change_active_camera(new_cam: Camera2D):
@@ -145,6 +145,9 @@ func _on_request_game_state_change(new_state: GameState):
 	_update_state_queue()
 
 
-func _on_request_game_state_exit():
-	_state_queue.pop_front()
-	_update_state_queue()
+func _on_request_game_state_exit(state: GameState):
+	if _state_queue.has(state):
+		_state_queue.erase(state)
+		_update_state_queue()
+	else:
+		push_error("DFMSGameManager tried to exit nonexistent state.")
